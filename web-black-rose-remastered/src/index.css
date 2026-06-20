@@ -1,0 +1,240 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   Black Rose — Remastered Visual Edition
+   Design system: black / gold / deep cosmic blue. Dark first.
+   ============================================================ */
+
+@layer base {
+  :root {
+    /* Cosmic black base */
+    --background: 240 30% 3%;
+    --foreground: 40 35% 90%;
+
+    --card: 240 28% 5%;
+    --card-foreground: 40 35% 90%;
+
+    --popover: 240 30% 4%;
+    --popover-foreground: 40 35% 90%;
+
+    /* Gold primary */
+    --primary: 42 70% 58%;
+    --primary-foreground: 240 40% 4%;
+
+    /* Cosmic blue secondary */
+    --secondary: 224 55% 14%;
+    --secondary-foreground: 40 35% 90%;
+
+    --muted: 240 20% 12%;
+    --muted-foreground: 40 14% 62%;
+
+    --accent: 224 60% 20%;
+    --accent-foreground: 42 70% 70%;
+
+    --destructive: 0 62% 40%;
+    --destructive-foreground: 40 35% 95%;
+
+    --border: 42 30% 22%;
+    --input: 240 20% 12%;
+    --ring: 42 70% 58%;
+
+    --radius: 0.5rem;
+
+    /* Brand tokens */
+    --gold: 42 72% 60%;
+    --gold-soft: 42 55% 72%;
+    --gold-deep: 38 60% 40%;
+    --cosmic: 224 60% 16%;
+    --cosmic-deep: 234 70% 8%;
+
+    --sidebar-background: 240 30% 3%;
+    --sidebar-foreground: 40 35% 90%;
+    --sidebar-primary: 42 70% 58%;
+    --sidebar-primary-foreground: 240 40% 4%;
+    --sidebar-accent: 224 55% 14%;
+    --sidebar-accent-foreground: 40 35% 90%;
+    --sidebar-border: 42 30% 22%;
+    --sidebar-ring: 42 70% 58%;
+  }
+
+  /* Optional "ivory" alternate theme (Settings → Theme) */
+  .theme-ivory {
+    --background: 38 30% 92%;
+    --foreground: 240 30% 8%;
+    --card: 40 32% 96%;
+    --card-foreground: 240 30% 8%;
+    --popover: 40 32% 96%;
+    --popover-foreground: 240 30% 8%;
+    --primary: 38 60% 40%;
+    --primary-foreground: 40 40% 96%;
+    --secondary: 224 30% 86%;
+    --secondary-foreground: 240 30% 10%;
+    --muted: 38 20% 84%;
+    --muted-foreground: 240 12% 36%;
+    --accent: 38 40% 78%;
+    --accent-foreground: 240 30% 12%;
+    --border: 38 30% 70%;
+    --input: 38 20% 82%;
+    --ring: 38 60% 40%;
+    --gold: 38 64% 42%;
+    --gold-soft: 38 55% 50%;
+    --gold-deep: 36 60% 34%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 1.06rem;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: hsl(var(--gold) / 0.3);
+    color: hsl(var(--foreground));
+  }
+
+  /* Refined gold scrollbar */
+  ::-webkit-scrollbar {
+    width: 9px;
+  }
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--background));
+  }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(hsl(var(--gold-deep)), hsl(var(--gold)));
+    border-radius: 9999px;
+  }
+}
+
+@layer components {
+  .font-display {
+    font-family: "Cinzel", "Cormorant Garamond", serif;
+  }
+  .font-smallcaps {
+    font-family: "Cormorant SC", "Cinzel", serif;
+  }
+
+  .text-gold {
+    color: hsl(var(--gold));
+  }
+
+  .gold-gradient-text {
+    background: linear-gradient(
+      180deg,
+      hsl(var(--gold-soft)) 0%,
+      hsl(var(--gold)) 45%,
+      hsl(var(--gold-deep)) 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+
+  .gold-hairline {
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      hsl(var(--gold) / 0.7),
+      transparent
+    );
+  }
+
+  /* Atmospheric cosmic backdrop */
+  .cosmic-bg {
+    background:
+      radial-gradient(120% 80% at 50% -10%, hsl(var(--cosmic) / 0.55), transparent 60%),
+      radial-gradient(90% 60% at 90% 110%, hsl(var(--gold-deep) / 0.12), transparent 60%),
+      radial-gradient(70% 50% at 5% 100%, hsl(var(--cosmic-deep) / 0.8), transparent 70%),
+      hsl(var(--background));
+  }
+
+  .gold-frame {
+    border: 1px solid hsl(var(--gold) / 0.35);
+    box-shadow:
+      0 0 0 1px hsl(var(--gold) / 0.06),
+      0 18px 60px -20px hsl(var(--cosmic-deep) / 0.9);
+  }
+
+  .gold-glow {
+    box-shadow: 0 0 40px -8px hsl(var(--gold) / 0.5);
+  }
+
+  .btn-gold {
+    background: linear-gradient(180deg, hsl(var(--gold-soft)), hsl(var(--gold-deep)));
+    color: hsl(var(--primary-foreground));
+  }
+
+  .tracking-luxe {
+    letter-spacing: 0.32em;
+  }
+}
+
+@layer utilities {
+  @keyframes ember-rise {
+    0% {
+      transform: translateY(0) translateX(0);
+      opacity: 0;
+    }
+    10% {
+      opacity: 0.8;
+    }
+    90% {
+      opacity: 0.6;
+    }
+    100% {
+      transform: translateY(-110vh) translateX(var(--drift, 20px));
+      opacity: 0;
+    }
+  }
+
+  @keyframes slow-zoom {
+    from {
+      transform: scale(1.05);
+    }
+    to {
+      transform: scale(1.18);
+    }
+  }
+
+  @keyframes shimmer {
+    0%,
+    100% {
+      opacity: 0.5;
+    }
+    50% {
+      opacity: 1;
+    }
+  }
+
+  .animate-slow-zoom {
+    animation: slow-zoom 28s ease-in-out infinite alternate;
+  }
+  .animate-shimmer {
+    animation: shimmer 4s ease-in-out infinite;
+  }
+
+  /* Respect reduced motion + Settings "motion off" */
+  .motion-off *,
+  .motion-off *::before,
+  .motion-off *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
