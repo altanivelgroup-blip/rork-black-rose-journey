@@ -53,6 +53,19 @@ export default function Poem() {
             </h1>
             <div className="gold-hairline my-8 w-32" />
 
+            {poem.heroArtwork ? (
+              <motion.img
+                src={poem.heroArtwork}
+                alt={`${poem.title} official hero artwork`}
+                className="my-12 h-auto w-full object-contain"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 1.2, ease: "easeOut" }}
+                loading="lazy"
+                decoding="async"
+              />
+            ) : null}
+
             <div className="space-y-7">
               {poem.stanzas.map((stanza, i) => (
                 <p

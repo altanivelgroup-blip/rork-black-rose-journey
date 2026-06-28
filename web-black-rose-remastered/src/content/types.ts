@@ -17,6 +17,8 @@ export type Poem = {
   stanzas: string[];
   /** Static artwork for this page. Null = framed placeholder. */
   artwork?: string | null;
+  /** Permanent full-width chapter artwork placed before the poem text. */
+  heroArtwork?: string | null;
   /** Future narration audio url. Null = control shown but disabled. */
   narrationUrl?: string | null;
   /** Future motion-artwork (video/animation) url. Null = placeholder. */

@@ -13,13 +13,14 @@ const placeholderStanzas: string[] = [
   "When the words arrive,\nthis space will remember them —\nand the rose will open in the reader's hands.",
 ];
 
-function poem(id: string, title: string, subtitle: string): Poem {
+function poem(id: string, title: string, subtitle: string, heroArtwork: string | null = null): Poem {
   return {
     id,
     title,
     subtitle,
     stanzas: placeholderStanzas,
     artwork: null,
+    heroArtwork,
     narrationUrl: null,
     motionUrl: null,
   };
@@ -35,7 +36,7 @@ export const acts: Act[] = [
     cover: "/assets/art/act-1.png",
     poems: [
       poem("i-1", "Threshold", "Opening"),
-      poem("i-2", "First Petal", "I"),
+      poem("i-2", "First Petal", "I", "/assets/art/all-women.png"),
       poem("i-3", "The Falling Dark", "II"),
       poem("i-4", "Ash & Ember", "III"),
     ],
