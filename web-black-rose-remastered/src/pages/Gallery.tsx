@@ -1,170 +1,140 @@
-import { useCallback, useEffect, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
-import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import { Link } from "react-router-dom";
+import { motion } from "framer-motion";
+import { ArrowRight, BookOpen, ShoppingBag, Sparkles } from "lucide-react";
 
 import { Embers } from "@/components/Embers";
 import { Reveal } from "@/components/Reveal";
-import { ArtFrame } from "@/components/ArtFrame";
 import { galleryArtworks } from "@/content";
 
-/** Visual gallery with a full-screen viewer (swipe on mobile, arrows on desktop). */
+const GALLERY_WINGS: string[] = [
+  "Origins",
+  "Chains",
+  "Awakening",
+  "Freedom",
+  "Legacy",
+  "Founder's Collection",
+];
+
+/** Museum-style gallery: one artwork leads each exhibition moment. */
 export default function Gallery() {
-  const [active, setActive] = useState<number | null>(null);
-
-  const close = useCallback(() => setActive(null), []);
-  const step = useCallback(
-    (dir: number) =>
-      setActive((cur) =>
-        cur === null ? cur : (cur + dir + galleryArtworks.length) % galleryArtworks.length,
-      ),
-    [],
-  );
-
-  useEffect(() => {
-    if (active === null) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") close();
-      if (e.key === "ArrowRight") step(1);
-      if (e.key === "ArrowLeft") step(-1);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [active, close, step]);
-
   return (
-    <div className="relative min-h-screen pb-24 pt-28 md:pt-36">
-      <Embers count={16} />
-      <div className="mx-auto max-w-6xl px-5 md:px-8">
-        <Reveal className="mb-14 text-center">
+    <div className="relative min-h-screen overflow-hidden pb-24 pt-28 md:pt-36">
+      <Embers count={12} />
+      <section className="mx-auto max-w-7xl px-5 md:px-8">
+        <Reveal className="mb-16 text-center md:mb-24">
           <p className="mb-4 font-smallcaps text-[0.7rem] uppercase tracking-[0.45em] text-gold/80">
-            Visual Art
+            The Collection
           </p>
           <h1 className="gold-gradient-text font-display text-4xl font-bold uppercase tracking-[0.16em] sm:text-6xl">
             Gallery
           </h1>
           <div className="gold-hairline mx-auto my-7 w-40" />
-          <p className="mx-auto max-w-xl text-lg italic text-muted-foreground">
-            Museum-quality pieces in gold and cosmic dark. Prints coming soon.
+          <p className="mx-auto max-w-2xl text-lg italic leading-relaxed text-muted-foreground">
+            Move slowly. Each image is presented as a room, not a product — a visual
+            threshold into the mythology of Black Rose.
           </p>
         </Reveal>
 
-        <div className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-3">
-          {galleryArtworks.map((art, i) => (
-            <Reveal key={art.id} delay={i * 0.05}>
-              <button
-                type="button"
-                onClick={() => setActive(i)}
-                className="group block w-full text-left"
+        <Reveal className="mb-20">
+          <nav aria-label="Gallery wings" className="flex snap-x gap-3 overflow-x-auto pb-2 md:justify-center">
+            {GALLERY_WINGS.map((wing) => (
+              <a
+                key={wing}
+                href={`#${wing.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}
+                className="shrink-0 rounded-full border border-border/60 px-5 py-2.5 font-smallcaps text-[0.64rem] uppercase tracking-[0.25em] text-muted-foreground transition-colors duration-300 hover:border-primary/60 hover:text-gold"
               >
-                <div className="relative overflow-hidden rounded-lg">
-                  <ArtFrame
-                    src={art.image}
-                    label={art.title}
-                    aspect="aspect-square"
-                    className="transition-transform duration-700 group-hover:scale-[1.04]"
-                  />
-                  <div className="absolute inset-0 rounded-lg bg-gradient-to-t from-background/80 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-                  <div className="pointer-events-none absolute inset-0 rounded-lg ring-0 ring-[hsl(var(--gold)/0.5)] transition-all duration-500 group-hover:ring-2 group-hover:[box-shadow:0_0_40px_-8px_hsl(var(--gold)/0.5)]" />
+                {wing}
+              </a>
+            ))}
+          </nav>
+        </Reveal>
+      </section>
+
+      <div className="space-y-28 md:space-y-36">
+        {galleryArtworks.map((art, index) => {
+          const wing = GALLERY_WINGS[index % GALLERY_WINGS.length];
+          const isReversed = index % 2 === 1;
+
+          return (
+            <section
+              key={art.id}
+              id={wing.toLowerCase().replace(/[^a-z0-9]+/g, "-")}
+              className="relative mx-auto grid min-h-[88vh] max-w-7xl items-center gap-10 px-5 md:grid-cols-[minmax(0,1.25fr)_minmax(320px,0.75fr)] md:px-8"
+            >
+              <Reveal className={isReversed ? "md:order-2" : undefined}>
+                <motion.div
+                  initial={{ opacity: 0.001, scale: 0.985 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  viewport={{ once: true, amount: 0.35 }}
+                  transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
+                  className="relative"
+                >
+                  <div className="absolute -inset-6 bg-[radial-gradient(60%_55%_at_50%_45%,hsl(var(--gold)/0.16),transparent_70%)] blur-2xl" />
+                  <figure className="relative overflow-hidden rounded-[1.5rem] border border-primary/25 bg-card/30">
+                    <img
+                      src={art.image}
+                      alt={art.title}
+                      loading="lazy"
+                      className="h-auto max-h-[82vh] w-full object-contain"
+                    />
+                  </figure>
+                </motion.div>
+              </Reveal>
+
+              <Reveal delay={0.08} className={isReversed ? "md:order-1" : undefined}>
+                <div className="mx-auto max-w-md md:mx-0">
+                  <p className="font-smallcaps text-[0.68rem] uppercase tracking-[0.42em] text-gold/75">
+                    {wing}
+                  </p>
+                  <h2 className="mt-5 font-display text-3xl font-semibold uppercase leading-tight tracking-[0.14em] text-foreground sm:text-5xl">
+                    {art.title}
+                  </h2>
+                  <div className="gold-hairline my-7 w-32" />
+                  <p className="text-xl italic leading-relaxed text-muted-foreground">
+                    {art.caption}
+                  </p>
+
+                  <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                    <Link
+                      to="/journey"
+                      className="inline-flex items-center justify-center gap-2 rounded-full border border-border/70 px-5 py-3 font-smallcaps text-[0.65rem] uppercase tracking-[0.24em] text-foreground transition-colors duration-300 hover:border-primary/60 hover:text-gold"
+                    >
+                      <BookOpen className="h-4 w-4" /> Read Story
+                    </Link>
+                    <Link
+                      to="/collection"
+                      className="inline-flex items-center justify-center gap-2 rounded-full border border-border/70 px-5 py-3 font-smallcaps text-[0.65rem] uppercase tracking-[0.24em] text-foreground transition-colors duration-300 hover:border-primary/60 hover:text-gold"
+                    >
+                      <Sparkles className="h-4 w-4" /> Collector Editions
+                    </Link>
+                    <Link
+                      to="/store"
+                      className="inline-flex items-center justify-center gap-2 rounded-full border border-primary/50 bg-primary/10 px-5 py-3 font-smallcaps text-[0.65rem] uppercase tracking-[0.24em] text-gold transition-colors duration-300 hover:bg-primary/20"
+                    >
+                      <ShoppingBag className="h-4 w-4" /> Purchase
+                    </Link>
+                  </div>
                 </div>
-                <h3 className="mt-3 font-display text-sm uppercase tracking-[0.18em] text-foreground/90 transition-colors group-hover:text-gold sm:text-base">
-                  {art.title}
-                </h3>
-              </button>
-            </Reveal>
-          ))}
-        </div>
+              </Reveal>
+            </section>
+          );
+        })}
       </div>
 
-      <AnimatePresence>
-        {active !== null && (
-          <Lightbox
-            index={active}
-            onClose={close}
-            onStep={step}
-          />
-        )}
-      </AnimatePresence>
-    </div>
-  );
-}
-
-function Lightbox({
-  index,
-  onClose,
-  onStep,
-}: {
-  index: number;
-  onClose: () => void;
-  onStep: (dir: number) => void;
-}) {
-  const art = galleryArtworks[index];
-
-  return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.4 }}
-      className="fixed inset-0 z-[80] flex items-center justify-center bg-background/95 backdrop-blur-md"
-      onClick={onClose}
-    >
-      <button
-        type="button"
-        onClick={onClose}
-        aria-label="Close viewer"
-        className="absolute right-5 top-5 z-10 flex h-11 w-11 items-center justify-center rounded-full border border-border/70 text-foreground transition-colors hover:border-primary/60 hover:text-gold"
-      >
-        <X className="h-5 w-5" />
-      </button>
-
-      <button
-        type="button"
-        onClick={(e) => {
-          e.stopPropagation();
-          onStep(-1);
-        }}
-        aria-label="Previous artwork"
-        className="absolute left-3 z-10 flex h-12 w-12 items-center justify-center rounded-full border border-border/70 text-foreground transition-colors hover:border-primary/60 hover:text-gold md:left-8"
-      >
-        <ChevronLeft className="h-6 w-6" />
-      </button>
-      <button
-        type="button"
-        onClick={(e) => {
-          e.stopPropagation();
-          onStep(1);
-        }}
-        aria-label="Next artwork"
-        className="absolute right-3 z-10 flex h-12 w-12 items-center justify-center rounded-full border border-border/70 text-foreground transition-colors hover:border-primary/60 hover:text-gold md:right-8"
-      >
-        <ChevronRight className="h-6 w-6" />
-      </button>
-
-      <motion.div
-        key={art.id}
-        drag="x"
-        dragConstraints={{ left: 0, right: 0 }}
-        dragElastic={0.4}
-        onDragEnd={(_, info) => {
-          if (info.offset.x < -80) onStep(1);
-          else if (info.offset.x > 80) onStep(-1);
-        }}
-        initial={{ opacity: 0, scale: 0.94 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-        className="mx-6 flex max-h-[86vh] max-w-3xl flex-col items-center"
-        onClick={(e) => e.stopPropagation()}
-      >
-        <div className="gold-frame overflow-hidden rounded-xl">
-          <ArtFrame src={art.image} label={art.title} aspect="aspect-square" className="w-[80vw] max-w-2xl border-0 shadow-none" />
-        </div>
-        <h2 className="mt-6 font-display text-2xl uppercase tracking-[0.16em] text-gold">
-          {art.title}
-        </h2>
-        <p className="mt-2 max-w-md text-center text-base italic text-muted-foreground">
-          {art.caption}
+      <Reveal className="mx-auto mt-28 max-w-xl px-5 text-center md:px-8">
+        <p className="font-smallcaps text-[0.65rem] uppercase tracking-[0.35em] text-gold/70">
+          Print integration prepared
         </p>
-      </motion.div>
-    </motion.div>
+        <p className="mt-3 text-sm italic text-muted-foreground/70">
+          Future fine-art editions will be introduced without changing the underlying collection structure.
+        </p>
+        <Link
+          to="/collection"
+          className="mt-8 inline-flex items-center gap-2 font-smallcaps text-[0.7rem] uppercase tracking-[0.28em] text-gold transition-transform duration-500 hover:translate-x-1"
+        >
+          Continue to Founder Collection <ArrowRight className="h-4 w-4" />
+        </Link>
+      </Reveal>
+    </div>
   );
 }

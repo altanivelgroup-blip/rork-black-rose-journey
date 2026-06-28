@@ -32,7 +32,7 @@ export default function Landing() {
           transition={{ duration: 1.4, delay: 0.3 }}
           className="mb-6 font-smallcaps text-[0.7rem] uppercase tracking-[0.5em] text-gold/80"
         >
-          A Living Digital Art Book
+          The Visual Edition
         </motion.p>
 
         <motion.h1
@@ -55,9 +55,10 @@ export default function Landing() {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1.4, delay: 1.2 }}
-          className="font-display text-sm uppercase tracking-[0.4em] text-foreground/85 sm:text-base"
+          className="max-w-3xl font-display text-base uppercase leading-loose tracking-[0.28em] text-foreground/85 sm:text-xl"
         >
-          Remastered Visual Edition
+          Every Image Tells a Story.<br />
+          Every Story Asks a Question.
         </motion.p>
 
         <motion.div
@@ -67,11 +68,11 @@ export default function Landing() {
           className="mt-12"
         >
           <Link
-            to="/journey"
+            to="/gallery"
             className="group relative inline-flex items-center gap-3 overflow-hidden rounded-full border border-primary/50 px-9 py-4 font-smallcaps text-xs uppercase tracking-[0.3em] text-gold transition-all duration-500 hover:border-primary hover:text-primary-foreground"
           >
             <span className="absolute inset-0 origin-left scale-x-0 bg-gradient-to-r from-[hsl(var(--gold-soft))] to-[hsl(var(--gold-deep))] transition-transform duration-500 ease-out group-hover:scale-x-100" />
-            <span className="relative z-10">Enter the Journey</span>
+            <span className="relative z-10">Enter the Collection</span>
             <ArrowRight className="relative z-10 h-4 w-4 transition-transform duration-500 group-hover:translate-x-1" />
           </Link>
         </motion.div>

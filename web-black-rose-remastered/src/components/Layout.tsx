@@ -10,7 +10,7 @@ const NAV_ITEMS: { label: string; to: string }[] = [
   { label: "The Journey", to: "/journey" },
   { label: "Gallery", to: "/gallery" },
   { label: "Founder's Collection", to: "/collection" },
-  { label: "Store", to: "/store" },
+  { label: "The Atelier", to: "/store" },
   { label: "About", to: "/about" },
   { label: "Settings", to: "/settings" },
 ];
