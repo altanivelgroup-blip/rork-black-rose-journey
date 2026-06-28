@@ -24,6 +24,7 @@ export default function Poem() {
   const prev = journeyFlow[position - 1];
   const next = journeyFlow[position + 1];
   const { act, poem } = entry;
+  const isFirstPetal = act.id === "act-i" && poem.id === "i-2";
 
   return (
     <div className="relative min-h-screen pb-24 pt-28 md:pt-32">
@@ -41,10 +42,14 @@ export default function Poem() {
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
-          className="grid gap-12 md:grid-cols-[1fr_0.85fr] md:items-start"
+          className={
+            isFirstPetal
+              ? "mx-auto max-w-5xl"
+              : "grid gap-12 md:grid-cols-[1fr_0.85fr] md:items-start"
+          }
         >
           {/* Verse column */}
-          <div>
+          <div className={isFirstPetal ? "mx-auto w-full max-w-5xl" : undefined}>
             <p className="font-smallcaps text-xs uppercase tracking-[0.4em] text-gold/80">
               {poem.subtitle ?? act.label}
             </p>
@@ -57,7 +62,11 @@ export default function Poem() {
               <motion.img
                 src={poem.heroArtwork}
                 alt={`${poem.title} official hero artwork`}
-                className="my-12 h-auto w-full object-contain"
+                className={
+                  isFirstPetal
+                    ? "mx-auto mb-20 mt-16 h-auto w-full max-w-5xl object-contain"
+                    : "my-12 h-auto w-full object-contain"
+                }
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ duration: 1.2, ease: "easeOut" }}
@@ -66,7 +75,7 @@ export default function Poem() {
               />
             ) : null}
 
-            <div className="space-y-7">
+            <div className={isFirstPetal ? "mx-auto max-w-3xl space-y-8" : "space-y-7"}>
               {poem.stanzas.map((stanza, i) => (
                 <p
                   key={i}
@@ -78,7 +87,7 @@ export default function Poem() {
             </div>
 
             {/* Narration control */}
-            <div className="mt-10 flex flex-wrap items-center gap-4">
+            <div className={isFirstPetal ? "mx-auto mt-14 flex max-w-3xl flex-wrap items-center gap-4" : "mt-10 flex flex-wrap items-center gap-4"}>
               <button
                 type="button"
                 disabled={!narration || !poem.narrationUrl}
@@ -97,40 +106,42 @@ export default function Poem() {
             </div>
           </div>
 
-          {/* Visual column */}
-          <div className="space-y-5">
-            <ArtFrame src={poem.artwork} label="Poem Artwork" aspect="aspect-[4/5]" />
-            <div className="gold-frame relative flex aspect-video items-center justify-center overflow-hidden rounded-lg bg-card">
-              {poem.motionUrl ? (
-                <video
-                  src={poem.motionUrl}
-                  className="h-full w-full object-cover"
-                  autoPlay
-                  muted
-                  loop
-                  playsInline
-                />
-              ) : (
-                <div className="flex flex-col items-center gap-2 text-center">
-                  <Film className="h-6 w-6 text-gold/50" />
-                  <span className="font-smallcaps text-[0.6rem] uppercase tracking-[0.3em] text-muted-foreground/70">
-                    Motion Artwork
-                  </span>
-                  <span className="text-[0.66rem] italic text-muted-foreground/50">
-                    Animation coming soon
-                  </span>
-                </div>
-              )}
+          {!isFirstPetal ? (
+            /* Visual column */
+            <div className="space-y-5">
+              <ArtFrame src={poem.artwork} label="Poem Artwork" aspect="aspect-[4/5]" />
+              <div className="gold-frame relative flex aspect-video items-center justify-center overflow-hidden rounded-lg bg-card">
+                {poem.motionUrl ? (
+                  <video
+                    src={poem.motionUrl}
+                    className="h-full w-full object-cover"
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                  />
+                ) : (
+                  <div className="flex flex-col items-center gap-2 text-center">
+                    <Film className="h-6 w-6 text-gold/50" />
+                    <span className="font-smallcaps text-[0.6rem] uppercase tracking-[0.3em] text-muted-foreground/70">
+                      Motion Artwork
+                    </span>
+                    <span className="text-[0.66rem] italic text-muted-foreground/50">
+                      Animation coming soon
+                    </span>
+                  </div>
+                )}
+              </div>
+              <div className="flex items-center gap-2 text-[0.66rem] italic text-muted-foreground/50">
+                <Layers className="h-3.5 w-3.5" />
+                Layered visuals & narration are reserved for this page.
+              </div>
             </div>
-            <div className="flex items-center gap-2 text-[0.66rem] italic text-muted-foreground/50">
-              <Layers className="h-3.5 w-3.5" />
-              Layered visuals & narration are reserved for this page.
-            </div>
-          </div>
+          ) : null}
         </motion.article>
 
         {/* Prev / Next */}
-        <nav className="mt-16 flex items-stretch justify-between gap-4 border-t border-border/40 pt-8">
+        <nav className={isFirstPetal ? "mt-24 flex items-stretch justify-between gap-4 border-t border-border/40 pt-10" : "mt-16 flex items-stretch justify-between gap-4 border-t border-border/40 pt-8"}>
           {prev ? (
             <Link
               to={`/journey/${prev.act.id}/${prev.poem.id}`}
