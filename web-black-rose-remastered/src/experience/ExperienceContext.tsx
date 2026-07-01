@@ -58,68 +58,68 @@ function loadState(): ExperienceState {
   }
 }
 
-/** Soft ambient drone synthesized via Web Audio — no external asset needed. */
+/** Ambient background track — loops the supplied MP3 with a soft fade in/out. */
+const AMBIENT_SRC = "/assets/audio/ambient.mp3";
+const AMBIENT_VOLUME = 0.45;
+
 function useAmbientAudio(enabled: boolean): void {
-  const ctxRef = useRef<AudioContext | null>(null);
-  const nodesRef = useRef<{ gain: GainNode; oscillators: OscillatorNode[] } | null>(null);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const fadeRef = useRef<number | null>(null);
+
+  // Create the audio element once.
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const audio = new Audio(AMBIENT_SRC);
+    audio.loop = true;
+    audio.preload = "auto";
+    audio.volume = 0;
+    audioRef.current = audio;
+    return () => {
+      if (fadeRef.current !== null) window.clearInterval(fadeRef.current);
+      audio.pause();
+      audioRef.current = null;
+    };
+  }, []);
 
   useEffect(() => {
-    if (!enabled) {
-      const nodes = nodesRef.current;
-      const ctx = ctxRef.current;
-      if (nodes && ctx) {
-        nodes.gain.gain.cancelScheduledValues(ctx.currentTime);
-        nodes.gain.gain.setValueAtTime(nodes.gain.gain.value, ctx.currentTime);
-        nodes.gain.gain.linearRampToValueAtTime(0.0001, ctx.currentTime + 1.2);
-        const stopAt = ctx.currentTime + 1.4;
-        nodes.oscillators.forEach((osc) => osc.stop(stopAt));
-        nodesRef.current = null;
-      }
-      return;
+    const audio = audioRef.current;
+    if (!audio) return;
+
+    if (fadeRef.current !== null) {
+      window.clearInterval(fadeRef.current);
+      fadeRef.current = null;
     }
 
-    const AudioCtx =
-      window.AudioContext ||
-      (window as unknown as { webkitAudioContext?: typeof AudioContext })
-        .webkitAudioContext;
-    if (!AudioCtx) return;
-
-    const ctx = ctxRef.current ?? new AudioCtx();
-    ctxRef.current = ctx;
-    void ctx.resume();
-
-    const gain = ctx.createGain();
-    gain.gain.setValueAtTime(0.0001, ctx.currentTime);
-    gain.gain.linearRampToValueAtTime(0.06, ctx.currentTime + 2.5);
-    gain.connect(ctx.destination);
-
-    // Two detuned low oscillators + a fifth for a warm, slow cosmic pad.
-    const freqs = [110, 110.4, 164.81];
-    const oscillators = freqs.map((freq, i) => {
-      const osc = ctx.createOscillator();
-      osc.type = i === 2 ? "triangle" : "sine";
-      osc.frequency.setValueAtTime(freq, ctx.currentTime);
-      const voiceGain = ctx.createGain();
-      voiceGain.gain.setValueAtTime(i === 2 ? 0.4 : 1, ctx.currentTime);
-      osc.connect(voiceGain);
-      voiceGain.connect(gain);
-      osc.start();
-      return osc;
-    });
-
-    nodesRef.current = { gain, oscillators };
-
-    return () => {
-      const nodes = nodesRef.current;
-      if (nodes) {
-        try {
-          nodes.oscillators.forEach((osc) => osc.stop());
-        } catch {
-          /* already stopped */
+    const fadeTo = (target: number, onDone?: () => void) => {
+      const step = 0.03;
+      fadeRef.current = window.setInterval(() => {
+        const next =
+          target > audio.volume
+            ? Math.min(target, audio.volume + step)
+            : Math.max(target, audio.volume - step);
+        audio.volume = next;
+        if (Math.abs(next - target) < 0.001) {
+          audio.volume = target;
+          if (fadeRef.current !== null) {
+            window.clearInterval(fadeRef.current);
+            fadeRef.current = null;
+          }
+          onDone?.();
         }
-        nodesRef.current = null;
-      }
+      }, 60);
     };
+
+    if (enabled) {
+      // play() must resolve from a user gesture; the toggle click provides it.
+      void audio.play().then(
+        () => fadeTo(AMBIENT_VOLUME),
+        () => {
+          /* autoplay blocked — will start on next toggle/gesture */
+        },
+      );
+    } else {
+      fadeTo(0, () => audio.pause());
+    }
   }, [enabled]);
 }
 

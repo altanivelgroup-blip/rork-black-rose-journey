@@ -3,7 +3,7 @@ import { Volume2, VolumeX } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useExperience } from "@/experience/ExperienceContext";
 
-/** Floating ambient-music toggle. Plays a soft synthesized cosmic pad. */
+/** Floating ambient-music toggle. Plays the looping ambient background track. */
 export function MusicToggle({ className }: { className?: string }) {
   const { music, toggleMusic } = useExperience();
 
