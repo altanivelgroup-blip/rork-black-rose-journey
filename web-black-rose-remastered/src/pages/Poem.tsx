@@ -24,7 +24,7 @@ export default function Poem() {
   const prev = journeyFlow[position - 1];
   const next = journeyFlow[position + 1];
   const { act, poem } = entry;
-  const isFirstPetal = act.id === "act-i" && poem.id === "i-2";
+  const hasHero = Boolean(poem.heroArtwork);
 
   return (
     <div className="relative min-h-screen pb-24 pt-28 md:pt-32">
@@ -43,13 +43,13 @@ export default function Poem() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
           className={
-            isFirstPetal
+            hasHero
               ? "mx-auto max-w-5xl"
               : "grid gap-12 md:grid-cols-[1fr_0.85fr] md:items-start"
           }
         >
           {/* Verse column */}
-          <div className={isFirstPetal ? "mx-auto w-full max-w-5xl" : undefined}>
+          <div className={hasHero ? "mx-auto w-full max-w-5xl" : undefined}>
             <p className="font-smallcaps text-xs uppercase tracking-[0.4em] text-gold/80">
               {poem.subtitle ?? act.label}
             </p>
@@ -63,7 +63,7 @@ export default function Poem() {
                 src={poem.heroArtwork}
                 alt={`${poem.title} official hero artwork`}
                 className={
-                  isFirstPetal
+                  hasHero
                     ? "mx-auto mb-20 mt-16 h-auto w-full max-w-5xl object-contain"
                     : "my-12 h-auto w-full object-contain"
                 }
@@ -75,19 +75,21 @@ export default function Poem() {
               />
             ) : null}
 
-            <div className={isFirstPetal ? "mx-auto max-w-3xl space-y-8" : "space-y-7"}>
-              {poem.stanzas.map((stanza, i) => (
-                <p
-                  key={i}
-                  className="whitespace-pre-line text-lg leading-relaxed text-foreground/85 sm:text-xl"
-                >
-                  {stanza}
-                </p>
-              ))}
-            </div>
+            {poem.stanzas.length > 0 ? (
+              <div className={hasHero ? "mx-auto max-w-3xl space-y-8" : "space-y-7"}>
+                {poem.stanzas.map((stanza, i) => (
+                  <p
+                    key={i}
+                    className="whitespace-pre-line text-lg leading-relaxed text-foreground/85 sm:text-xl"
+                  >
+                    {stanza}
+                  </p>
+                ))}
+              </div>
+            ) : null}
 
             {/* Narration control */}
-            <div className={isFirstPetal ? "mx-auto mt-14 flex max-w-3xl flex-wrap items-center gap-4" : "mt-10 flex flex-wrap items-center gap-4"}>
+            <div className={hasHero ? "mx-auto mt-14 flex max-w-3xl flex-wrap items-center justify-center gap-4" : "mt-10 flex flex-wrap items-center gap-4"}>
               <button
                 type="button"
                 disabled={!narration || !poem.narrationUrl}
@@ -106,7 +108,7 @@ export default function Poem() {
             </div>
           </div>
 
-          {!isFirstPetal ? (
+          {!hasHero ? (
             /* Visual column */
             <div className="space-y-5">
               <ArtFrame src={poem.artwork} label="Poem Artwork" aspect="aspect-[4/5]" />
@@ -141,7 +143,7 @@ export default function Poem() {
         </motion.article>
 
         {/* Prev / Next */}
-        <nav className={isFirstPetal ? "mt-24 flex items-stretch justify-between gap-4 border-t border-border/40 pt-10" : "mt-16 flex items-stretch justify-between gap-4 border-t border-border/40 pt-8"}>
+        <nav className={hasHero ? "mt-24 flex items-stretch justify-between gap-4 border-t border-border/40 pt-10" : "mt-16 flex items-stretch justify-between gap-4 border-t border-border/40 pt-8"}>
           {prev ? (
             <Link
               to={`/journey/${prev.act.id}/${prev.poem.id}`}

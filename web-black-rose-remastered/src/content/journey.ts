@@ -3,22 +3,17 @@ import type { Act, Poem } from "./types";
 /**
  * The Journey — the heart of the experience.
  *
- * Poem `stanzas` are intentionally placeholder text. Replace them, drop in
- * `artwork`, `narrationUrl` and `motionUrl`, and the pages update automatically.
+ * Each chapter's poem lives inside its official hero artwork, so `stanzas`
+ * stay empty. Drop in `narrationUrl` / `motionUrl` later and the pages
+ * update automatically.
  */
 
-const placeholderStanzas: string[] = [
-  "Here the verse will breathe.\nA placeholder waiting for its first true line,\nheld in gold until the poet returns.",
-  "Each stanza is a doorway.\nThe room beyond is dark and patient,\nlit only by what is yet to be written.",
-  "When the words arrive,\nthis space will remember them —\nand the rose will open in the reader's hands.",
-];
-
-function poem(id: string, title: string, subtitle: string, heroArtwork: string | null = null): Poem {
+function chapter(id: string, title: string, subtitle: string, heroArtwork: string): Poem {
   return {
     id,
     title,
     subtitle,
-    stanzas: placeholderStanzas,
+    stanzas: [],
     artwork: null,
     heroArtwork,
     narrationUrl: null,
@@ -35,10 +30,8 @@ export const acts: Act[] = [
       "Where the journey begins — a falling into shadow, the first petals loosening from the stem.",
     cover: "/assets/art/act-1.png",
     poems: [
-      poem("i-1", "Threshold", "Opening"),
-      poem("i-2", "First Petal", "I", "/assets/art/all-women.png"),
-      poem("i-3", "The Falling Dark", "II"),
-      poem("i-4", "Ash & Ember", "III"),
+      chapter("all-women", "All Women", "I", "/assets/art/all-women.png"),
+      chapter("first-fruit", "First Fruit", "II", "/assets/art/first-fruit.png"),
     ],
   },
   {
@@ -49,10 +42,12 @@ export const acts: Act[] = [
       "In the deep cosmic blue, memory and myth contend. The rose learns its own thorns.",
     cover: "/assets/art/act-2.png",
     poems: [
-      poem("ii-1", "Tidewater", "IV"),
-      poem("ii-2", "The Ocean Remembers", "V"),
-      poem("ii-3", "Horizon Line", "VI"),
-      poem("ii-4", "Black Is Not Evil", "VII"),
+      chapter(
+        "window-of-my-prison-cell",
+        "Window of My Prison Cell",
+        "III",
+        "/assets/art/window-of-my-prison-cell.png",
+      ),
     ],
   },
   {
@@ -63,9 +58,12 @@ export const acts: Act[] = [
       "Gold returns to the dark. What was broken is gilded; the ebony crown is claimed.",
     cover: "/assets/art/act-3.png",
     poems: [
-      poem("iii-1", "Ebony Queen", "VIII"),
-      poem("iii-2", "Gilded Wound", "IX"),
-      poem("iii-3", "Eternal Rose", "X"),
+      chapter(
+        "black-man-total-body",
+        "Black Man · Total Body",
+        "IV",
+        "/assets/art/black-man-total-body.png",
+      ),
     ],
   },
   {
@@ -75,7 +73,14 @@ export const acts: Act[] = [
     description:
       "The closing movement. Every petal accounted for, the bloom complete and luminous.",
     cover: "/assets/art/finale.png",
-    poems: [poem("f-1", "Coda", "Finale"), poem("f-2", "The Rose Remastered", "Envoi")],
+    poems: [
+      chapter(
+        "the-legend-black-rose",
+        "The Legend Black Rose",
+        "Finale",
+        "/assets/art/the-legend-black-rose.png",
+      ),
+    ],
   },
 ];
 
