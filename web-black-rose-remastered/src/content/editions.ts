@@ -1,4 +1,10 @@
-import type { Edition, EditionId } from "./types";
+import type {
+  Artwork,
+  CollectorEdition,
+  Edition,
+  EditionId,
+  MuseumPrint,
+} from "./types";
 import { acts } from "./journey";
 import { galleryArtworks } from "./gallery";
 import { founderProducts } from "./collection";
@@ -26,6 +32,48 @@ import { founderProducts } from "./collection";
  */
 
 /**
+ * Edition I — Collector Editions.
+ * Pure reference structures: each entry points at an existing gallery
+ * Artwork by `artworkId`. Nothing goes on sale until `available` flips
+ * and a `productId` links an existing store product — checkout untouched.
+ */
+const editionOneCollectorEditions: CollectorEdition[] = galleryArtworks.map(
+  (artwork) => ({
+    id: `ce-${artwork.id}`,
+    artworkId: artwork.id,
+    name: `${artwork.title} — Collector Edition`,
+    editionSize: 50,
+    productId: null,
+    price: null,
+    available: false,
+    certificate: {
+      included: true,
+      individuallyNumbered: true,
+      description:
+        "Hand-numbered collector piece with a signed Certificate of Authenticity.",
+    },
+  }),
+);
+
+/**
+ * Edition I — Museum Prints.
+ * References existing gallery artwork by id. The Eternal Rose print links
+ * the store's EXISTING `eternal-rose-print` product (no duplicate created);
+ * the rest are reserved structures awaiting the future print release.
+ */
+const editionOneMuseumPrints: MuseumPrint[] = galleryArtworks.map(
+  (artwork) => ({
+    id: `mp-${artwork.id}`,
+    artworkId: artwork.id,
+    name: `${artwork.title} — Museum Print`,
+    specification: "Giclée on archival cotton paper, museum-grade pigment inks",
+    productId: artwork.id === "g-1" ? "eternal-rose-print" : null,
+    price: artwork.id === "g-1" ? "$80" : null,
+    available: artwork.id === "g-1",
+  }),
+);
+
+/**
  * Edition I — the current live experience.
  * References the existing journey, gallery, and Founder's Collection
  * directly (no duplication). `journey.ts` remains the source of truth.
@@ -38,6 +86,8 @@ const editionOne: Edition = {
   status: "live",
   journey: acts,
   gallery: galleryArtworks,
+  collectorEditions: editionOneCollectorEditions,
+  museumPrints: editionOneMuseumPrints,
   merchandise: founderProducts,
   collector: {
     headline: "Founder Collection — Limited Release",
@@ -45,6 +95,23 @@ const editionOne: Edition = {
       "Individually Numbered",
       "Certificate of Authenticity Included",
       "Once Sold Out — Never Produced Again",
+    ],
+    information: [
+      {
+        id: "authenticity",
+        title: "Certificate of Authenticity",
+        body: "Every collector piece ships with a signed, individually numbered Certificate of Authenticity documenting its edition and place in the run.",
+      },
+      {
+        id: "numbering",
+        title: "Individual Numbering",
+        body: "Each piece is hand-numbered. Once an edition sells out, it is never produced again.",
+      },
+      {
+        id: "provenance",
+        title: "Provenance",
+        body: "All artwork originates from the Black Rose Remastered Visual Edition — the first edition of the collection.",
+      },
     ],
   },
   certificate: {
@@ -68,6 +135,8 @@ const editionTwo: Edition = {
   status: "hidden",
   journey: [],
   gallery: [],
+  collectorEditions: [],
+  museumPrints: [],
   merchandise: [],
   collector: { headline: "", notes: [] },
   certificate: { included: true, individuallyNumbered: true, description: "" },
@@ -86,6 +155,8 @@ const editionThree: Edition = {
   status: "hidden",
   journey: [],
   gallery: [],
+  collectorEditions: [],
+  museumPrints: [],
   merchandise: [],
   collector: { headline: "", notes: [] },
   certificate: { included: true, individuallyNumbered: true, description: "" },
@@ -124,4 +195,36 @@ export function isEditionReleased(id: EditionId): boolean {
  */
 export function releasedMerchandise() {
   return releasedEditions.flatMap((edition) => edition.merchandise);
+}
+
+/** Collector Editions across released editions only. */
+export function releasedCollectorEditions(): CollectorEdition[] {
+  return releasedEditions.flatMap((edition) => edition.collectorEditions);
+}
+
+/** Museum Prints across released editions only. */
+export function releasedMuseumPrints(): MuseumPrint[] {
+  return releasedEditions.flatMap((edition) => edition.museumPrints);
+}
+
+/** Look up a Collector Edition by id. Hidden editions resolve to nothing. */
+export function getCollectorEdition(id: string): CollectorEdition | undefined {
+  return releasedCollectorEditions().find((piece) => piece.id === id);
+}
+
+/** Look up a Museum Print by id. Hidden editions resolve to nothing. */
+export function getMuseumPrint(id: string): MuseumPrint | undefined {
+  return releasedMuseumPrints().find((print) => print.id === id);
+}
+
+/**
+ * Resolve the gallery Artwork a Collector Edition / Museum Print points at,
+ * searching released editions only.
+ */
+export function getEditionArtwork(artworkId: string): Artwork | undefined {
+  for (const edition of releasedEditions) {
+    const artwork = edition.gallery.find((piece) => piece.id === artworkId);
+    if (artwork) return artwork;
+  }
+  return undefined;
 }

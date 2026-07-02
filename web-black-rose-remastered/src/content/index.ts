@@ -12,6 +12,11 @@ export {
   getReleasedEdition,
   isEditionReleased,
   releasedMerchandise,
+  releasedCollectorEditions,
+  releasedMuseumPrints,
+  getCollectorEdition,
+  getMuseumPrint,
+  getEditionArtwork,
 } from "./editions";
 
 /** Hero artwork — the Black Rose cover, the visual identity of the experience. */

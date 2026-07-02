@@ -99,12 +99,66 @@ export type EditionCertificate = {
 export type CollectorContent = {
   headline: string;
   notes: string[];
+  /**
+   * Extended collector information sections (provenance, care, numbering,
+   * authenticity process). Optional so existing content stays untouched.
+   */
+  information?: CollectorInfoSection[];
+};
+
+/** One block of collector information (provenance, care, authenticity …). */
+export type CollectorInfoSection = {
+  id: string;
+  title: string;
+  body: string;
+};
+
+/**
+ * A limited Collector Edition of an artwork within an edition.
+ *
+ * References existing content by id — `artworkId` points at an Artwork in
+ * the same edition's gallery and `productId` (optional) points at an
+ * existing store Product. Nothing is duplicated.
+ */
+export type CollectorEdition = {
+  /** URL-safe id, unique across the whole edition. */
+  id: string;
+  /** Artwork.id inside the owning edition's gallery. */
+  artworkId: string;
+  name: string;
+  /** Total pieces in the run, e.g. 50 → "Edition of 50". */
+  editionSize: number;
+  /** Existing store Product powering purchase. Null = not yet on sale. */
+  productId?: string | null;
+  /** Display price. Null = price revealed at release. */
+  price?: string | null;
+  /** Whether this collector edition is currently offered. */
+  available: boolean;
+  certificate: EditionCertificate;
+};
+
+/**
+ * A museum-grade print offering of an artwork within an edition.
+ * Same reference-by-id rules as CollectorEdition — no duplication.
+ */
+export type MuseumPrint = {
+  id: string;
+  /** Artwork.id inside the owning edition's gallery. */
+  artworkId: string;
+  name: string;
+  /** Materials / dimensions, e.g. "Giclée on archival cotton, 24×36 in". */
+  specification: string;
+  /** Existing store Product powering purchase. Null = not yet on sale. */
+  productId?: string | null;
+  price?: string | null;
+  available: boolean;
 };
 
 /**
  * One complete Limited Edition. Each edition owns its full content set:
- * journey (acts → chapters → poems + artwork), gallery, merchandise,
- * collector content and certificate information.
+ * journey (acts → chapters → poems + artwork), gallery, collector
+ * editions, museum prints, limited merchandise, collector content and
+ * certificate information.
  *
  * Releasing a future edition = fill in its content and flip `status`
  * to "live". No page, route, or component rebuild required.
@@ -122,7 +176,11 @@ export type Edition = {
   journey: Act[];
   /** The edition's gallery artwork. */
   gallery: Artwork[];
-  /** The edition's merchandise. Hidden editions' products are inaccessible. */
+  /** Limited Collector Editions of the edition's artwork. */
+  collectorEditions: CollectorEdition[];
+  /** Museum-grade print offerings of the edition's artwork. */
+  museumPrints: MuseumPrint[];
+  /** The edition's limited merchandise. Hidden editions' products are inaccessible. */
   merchandise: Product[];
   collector: CollectorContent;
   certificate: EditionCertificate;
