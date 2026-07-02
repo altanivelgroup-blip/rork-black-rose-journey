@@ -73,3 +73,57 @@ export type AboutSection = {
   title: string;
   body: string[];
 };
+
+/* ------------------------------------------------------------------ */
+/* Edition Foundation                                                  */
+/* ------------------------------------------------------------------ */
+
+/** Stable edition identifiers. Never change once assigned. */
+export type EditionId = "edition-i" | "edition-ii" | "edition-iii";
+
+/**
+ * Release state of an edition.
+ * - "live": publicly visible everywhere.
+ * - "hidden": must never appear in navigation, search, store, or any page.
+ */
+export type EditionStatus = "live" | "hidden";
+
+/** Certificate of authenticity details for an edition's collector pieces. */
+export type EditionCertificate = {
+  included: boolean;
+  individuallyNumbered: boolean;
+  description: string;
+};
+
+/** Collector-facing messaging for an edition. */
+export type CollectorContent = {
+  headline: string;
+  notes: string[];
+};
+
+/**
+ * One complete Limited Edition. Each edition owns its full content set:
+ * journey (acts → chapters → poems + artwork), gallery, merchandise,
+ * collector content and certificate information.
+ *
+ * Releasing a future edition = fill in its content and flip `status`
+ * to "live". No page, route, or component rebuild required.
+ */
+export type Edition = {
+  id: EditionId;
+  /** 1, 2, 3 … */
+  number: number;
+  /** e.g. "Edition I" */
+  label: string;
+  /** e.g. "Remastered Visual Edition" */
+  title: string;
+  status: EditionStatus;
+  /** The edition's journey: acts containing chapters/poems with artwork. */
+  journey: Act[];
+  /** The edition's gallery artwork. */
+  gallery: Artwork[];
+  /** The edition's merchandise. Hidden editions' products are inaccessible. */
+  merchandise: Product[];
+  collector: CollectorContent;
+  certificate: EditionCertificate;
+};

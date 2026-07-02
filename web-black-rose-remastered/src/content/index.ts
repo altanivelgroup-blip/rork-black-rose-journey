@@ -6,6 +6,13 @@ export { galleryArtworks } from "./gallery";
 export { founderProducts, getProduct } from "./collection";
 export { storeCategories, storeProducts, productsByCategory } from "./store";
 export { aboutSections } from "./about";
+export {
+  releasedEditions,
+  liveEdition,
+  getReleasedEdition,
+  isEditionReleased,
+  releasedMerchandise,
+} from "./editions";
 
 /** Hero artwork — the Black Rose cover, the visual identity of the experience. */
 export const HERO_COVER = "/assets/black-rose-cover.png";
