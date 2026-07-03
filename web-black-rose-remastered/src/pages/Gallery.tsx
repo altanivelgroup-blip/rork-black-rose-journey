@@ -23,10 +23,10 @@ export default function Gallery() {
       <section className="mx-auto max-w-7xl px-5 md:px-8">
         <Reveal className="mb-16 text-center md:mb-24">
           <p className="mb-4 font-smallcaps text-[0.7rem] uppercase tracking-[0.45em] text-gold/80">
-            The Collection
+            First Edition
           </p>
           <h1 className="gold-gradient-text font-display text-4xl font-bold uppercase tracking-[0.16em] sm:text-6xl">
-            Gallery
+            Collector Gallery
           </h1>
           <div className="gold-hairline mx-auto my-7 w-40" />
           <p className="mx-auto max-w-2xl text-lg italic leading-relaxed text-muted-foreground">
@@ -58,7 +58,11 @@ export default function Gallery() {
           return (
             <section
               key={art.id}
-              id={wing.toLowerCase().replace(/[^a-z0-9]+/g, "-")}
+              id={
+                index < GALLERY_WINGS.length
+                  ? wing.toLowerCase().replace(/[^a-z0-9]+/g, "-")
+                  : undefined
+              }
               className="relative mx-auto grid min-h-[88vh] max-w-7xl items-center gap-10 px-5 md:grid-cols-[minmax(0,1.25fr)_minmax(320px,0.75fr)] md:px-8"
             >
               <Reveal className={isReversed ? "md:order-2" : undefined}>

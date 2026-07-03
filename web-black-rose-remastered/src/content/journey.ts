@@ -32,12 +32,15 @@ export const acts: Act[] = [
     poems: [
       chapter("all-women", "All Women", "I", "/assets/art/all-women.png"),
       chapter("first-fruit", "First Fruit", "II", "/assets/art/first-fruit.png"),
+      chapter("too-young", "Too Young", "III", "/assets/art/too-young.png"),
+      chapter("youre-cause", "You're Cause", "IV", "/assets/art/youre-cause.png"),
+      chapter("may-flower", "May Flower", "V", "/assets/art/may-flower.png"),
     ],
   },
   {
     id: "act-ii",
     label: "Act II",
-    title: "The Reckoning",
+    title: "The Remembrance",
     description:
       "In the deep cosmic blue, memory and myth contend. The rose learns its own thorns.",
     cover: "/assets/art/act-2.png",
@@ -45,15 +48,23 @@ export const acts: Act[] = [
       chapter(
         "window-of-my-prison-cell",
         "Window of My Prison Cell",
-        "III",
+        "VI",
         "/assets/art/window-of-my-prison-cell.png",
       ),
+      chapter(
+        "more-than-his-story",
+        "More Than His Story",
+        "VII",
+        "/assets/art/more-than-his-story.png",
+      ),
+      chapter("who-is-god", "Who Is God", "VIII", "/assets/art/who-is-god.png"),
+      chapter("success", "Success", "IX", "/assets/art/success.png"),
     ],
   },
   {
     id: "act-iii",
     label: "Act III",
-    title: "The Becoming",
+    title: "The Awakening",
     description:
       "Gold returns to the dark. What was broken is gilded; the ebony crown is claimed.",
     cover: "/assets/art/act-3.png",
@@ -61,9 +72,16 @@ export const acts: Act[] = [
       chapter(
         "black-man-total-body",
         "Black Man · Total Body",
-        "IV",
+        "X",
         "/assets/art/black-man-total-body.png",
       ),
+      chapter(
+        "can-not-kill-me",
+        "Can Not Kill Me",
+        "XI",
+        "/assets/art/can-not-kill-me.png",
+      ),
+      chapter("time-has-come", "Time Has Come", "XII", "/assets/art/time-has-come.png"),
     ],
   },
   {

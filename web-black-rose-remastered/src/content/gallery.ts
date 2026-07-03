@@ -1,50 +1,61 @@
 import type { Artwork } from "./types";
 
 /**
- * Gallery artwork. Swap `image` urls to update the gallery without touching
- * layout. `printAvailable` reserves space for future print sales.
+ * First Edition Collector Gallery.
+ *
+ * Featured artwork of the First Edition — each entry references the same
+ * official production file installed in the Journey (no duplication).
+ * Swap `image` urls to update the gallery without touching layout.
+ * `printAvailable` reserves space for future print sales.
  */
 export const galleryArtworks: Artwork[] = [
   {
-    id: "g-1",
-    title: "Eternal Rose",
-    caption: "Gold leaf on cosmic black — the bloom that does not wither.",
-    image: "/assets/art/gallery-1.png",
+    id: "all-women",
+    title: "All Women",
+    caption: "The first petal — every woman, every story, one bloom.",
+    image: "/assets/art/all-women.png",
     printAvailable: false,
   },
   {
-    id: "g-2",
-    title: "The Ocean Remembers",
-    caption: "Deep cosmic blue tides folding over a gilded shore.",
-    image: "/assets/art/gallery-2.png",
+    id: "first-fruit",
+    title: "First Fruit",
+    caption: "The seed of the descent — where the journey takes root.",
+    image: "/assets/art/first-fruit.png",
     printAvailable: false,
   },
   {
-    id: "g-3",
-    title: "Ebony Queen",
-    caption: "A crown of thorns turned to a crown of light.",
-    image: "/assets/art/gallery-3.png",
+    id: "window-of-my-prison-cell",
+    title: "Window of My Prison Cell",
+    caption: "Light through iron — memory framed by the remembrance.",
+    image: "/assets/art/window-of-my-prison-cell.png",
     printAvailable: false,
   },
   {
-    id: "g-4",
-    title: "Horizon",
-    caption: "The line where the dark surrenders to gold.",
-    image: "/assets/art/gallery-4.png",
+    id: "black-man-total-body",
+    title: "Black Man · Total Body",
+    caption: "The whole self, gilded — nothing missing, nothing broken.",
+    image: "/assets/art/black-man-total-body.png",
     printAvailable: false,
   },
   {
-    id: "g-5",
-    title: "Ash & Ember",
-    caption: "Petals dissolving into rising sparks.",
-    image: "/assets/art/gallery-5.png",
+    id: "can-not-kill-me",
+    title: "Can Not Kill Me",
+    caption: "The spirit that outlives every chain — the awakening made flesh.",
+    image: "/assets/art/can-not-kill-me.png",
     printAvailable: false,
   },
   {
-    id: "g-6",
-    title: "Gilded Wound",
-    caption: "Kintsugi of the heart — broken, then golden.",
-    image: "/assets/art/gallery-6.png",
+    id: "success",
+    title: "Success",
+    caption: "Wake up another successful day — the summit claimed in gold.",
+    image: "/assets/art/success.png",
+    printAvailable: false,
+  },
+  {
+    id: "the-legend-black-rose",
+    title: "The Legend Black Rose",
+    caption: "The finale — every petal accounted for, the bloom complete.",
+    image: "/assets/art/the-legend-black-rose.png",
     printAvailable: false,
   },
 ];

@@ -57,9 +57,9 @@ const editionOneCollectorEditions: CollectorEdition[] = galleryArtworks.map(
 
 /**
  * Edition I — Museum Prints.
- * References existing gallery artwork by id. The Eternal Rose print links
- * the store's EXISTING `eternal-rose-print` product (no duplicate created);
- * the rest are reserved structures awaiting the future print release.
+ * References the First Edition featured artwork by id. All prints are
+ * reserved structures awaiting the future print release — a `productId`
+ * will link an existing store product when each print goes on sale.
  */
 const editionOneMuseumPrints: MuseumPrint[] = galleryArtworks.map(
   (artwork) => ({
@@ -67,9 +67,9 @@ const editionOneMuseumPrints: MuseumPrint[] = galleryArtworks.map(
     artworkId: artwork.id,
     name: `${artwork.title} — Museum Print`,
     specification: "Giclée on archival cotton paper, museum-grade pigment inks",
-    productId: artwork.id === "g-1" ? "eternal-rose-print" : null,
-    price: artwork.id === "g-1" ? "$80" : null,
-    available: artwork.id === "g-1",
+    productId: null,
+    price: null,
+    available: false,
   }),
 );
 

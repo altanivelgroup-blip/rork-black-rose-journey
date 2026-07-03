@@ -88,14 +88,22 @@ describe("Collection Architecture", () => {
   });
 
   it("hidden editions expose no collector editions or museum prints", () => {
-    expect(releasedCollectorEditions().every((p) => p.id.startsWith("ce-g-"))).toBe(true);
-    expect(releasedMuseumPrints().every((p) => p.id.startsWith("mp-g-"))).toBe(true);
+    const releasedArtworkIds = new Set(galleryArtworks.map((a) => a.id));
+    expect(
+      releasedCollectorEditions().every((p) => releasedArtworkIds.has(p.artworkId)),
+    ).toBe(true);
+    expect(
+      releasedMuseumPrints().every((p) => releasedArtworkIds.has(p.artworkId)),
+    ).toBe(true);
     expect(getCollectorEdition("ce-anything-edition-ii")).toBeUndefined();
     expect(getMuseumPrint("mp-anything-edition-iii")).toBeUndefined();
   });
 
   it("artwork lookup resolves released artwork and nothing else", () => {
-    expect(getEditionArtwork("g-1")?.title).toBe("Eternal Rose");
+    expect(getEditionArtwork("all-women")?.title).toBe("All Women");
+    expect(getEditionArtwork("the-legend-black-rose")?.title).toBe(
+      "The Legend Black Rose",
+    );
     expect(getEditionArtwork("hidden-artwork")).toBeUndefined();
   });
 });
