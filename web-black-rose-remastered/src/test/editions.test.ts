@@ -15,6 +15,15 @@ import { storeProducts } from "@/content/store";
 import { acts } from "@/content/journey";
 import { founderProducts } from "@/content/collection";
 import { galleryArtworks } from "@/content/gallery";
+import {
+  editionTwoActs,
+  editionTwoCertificate,
+  editionTwoCollectorContent,
+  editionTwoCollectorEditions,
+  editionTwoFounderCollection,
+  editionTwoGallery,
+  editionTwoMuseumPrints,
+} from "@/content/edition-two";
 
 describe("Edition Foundation", () => {
   it("only Edition I is publicly released", () => {
@@ -105,5 +114,82 @@ describe("Collection Architecture", () => {
       "The Legend Black Rose",
     );
     expect(getEditionArtwork("hidden-artwork")).toBeUndefined();
+  });
+});
+
+describe("Edition II Foundation", () => {
+  it("has the complete journey structure — all acts and reserved chapters", () => {
+    expect(editionTwoActs).toHaveLength(4);
+    expect(editionTwoActs.map((a) => a.label)).toEqual([
+      "Act I",
+      "Act II",
+      "Act III",
+      "Finale",
+    ]);
+    for (const act of editionTwoActs) {
+      expect(act.poems.length).toBeGreaterThan(0);
+    }
+  });
+
+  it("every structure slot is empty — no artwork, poems, or content installed", () => {
+    for (const act of editionTwoActs) {
+      expect(act.title).toBe("");
+      expect(act.description).toBe("");
+      expect(act.cover).toBeNull();
+      for (const chapter of act.poems) {
+        expect(chapter.title).toBe("");
+        expect(chapter.stanzas).toHaveLength(0);
+        expect(chapter.artwork).toBeNull();
+        expect(chapter.heroArtwork).toBeNull();
+      }
+    }
+    expect(editionTwoGallery).toHaveLength(0);
+    expect(editionTwoCollectorEditions).toHaveLength(0);
+    expect(editionTwoMuseumPrints).toHaveLength(0);
+    expect(editionTwoFounderCollection).toHaveLength(0);
+  });
+
+  it("collector information and certificate structures are in place but empty", () => {
+    expect(editionTwoCollectorContent.headline).toBe("");
+    expect(editionTwoCollectorContent.notes).toHaveLength(0);
+    expect(editionTwoCollectorContent.information?.length).toBeGreaterThan(0);
+    for (const section of editionTwoCollectorContent.information ?? []) {
+      expect(section.title).toBe("");
+      expect(section.body).toBe("");
+    }
+    expect(editionTwoCertificate.included).toBe(true);
+    expect(editionTwoCertificate.individuallyNumbered).toBe(true);
+    expect(editionTwoCertificate.description).toBe("");
+  });
+
+  it("Edition II remains completely hidden from every public surface", () => {
+    expect(getReleasedEdition("edition-ii")).toBeUndefined();
+    expect(isEditionReleased("edition-ii")).toBe(false);
+    expect(releasedEditions.some((e) => e.id === "edition-ii")).toBe(false);
+    expect(
+      releasedMerchandise().some((p) =>
+        editionTwoFounderCollection.includes(p),
+      ),
+    ).toBe(false);
+    expect(getCollectorEdition("ce-ii-anything")).toBeUndefined();
+    expect(getMuseumPrint("mp-ii-anything")).toBeUndefined();
+  });
+
+  it("Edition II chapter ids never collide with the live journey", () => {
+    const liveIds = new Set(
+      acts.flatMap((act) => act.poems.map((p) => p.id)),
+    );
+    for (const act of editionTwoActs) {
+      for (const chapter of act.poems) {
+        expect(liveIds.has(chapter.id)).toBe(false);
+      }
+    }
+  });
+
+  it("Edition I remains unchanged", () => {
+    expect(liveEdition.journey).toBe(acts);
+    expect(liveEdition.gallery).toBe(galleryArtworks);
+    expect(liveEdition.merchandise).toBe(founderProducts);
+    expect(liveEdition.status).toBe("live");
   });
 });

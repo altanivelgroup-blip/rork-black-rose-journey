@@ -8,6 +8,15 @@ import type {
 import { acts } from "./journey";
 import { galleryArtworks } from "./gallery";
 import { founderProducts } from "./collection";
+import {
+  editionTwoActs,
+  editionTwoCertificate,
+  editionTwoCollectorContent,
+  editionTwoCollectorEditions,
+  editionTwoFounderCollection,
+  editionTwoGallery,
+  editionTwoMuseumPrints,
+} from "./edition-two";
 
 /**
  * Edition Foundation — one production website, multiple Limited Editions.
@@ -123,9 +132,10 @@ const editionOne: Edition = {
 };
 
 /**
- * Edition II — HIDDEN. Empty scaffold awaiting content.
- * Add its acts/chapters/artwork/poems/merchandise here when ready,
- * then set status to "live" to release.
+ * Edition II — HIDDEN. Complete structural foundation, zero content.
+ * Its full structure (Acts, Chapters, Collector Gallery, Founder's
+ * Collection, Certificates, Collector Information) lives in
+ * edition-two.ts. Install content there, then set status to "live".
  */
 const editionTwo: Edition = {
   id: "edition-ii",
@@ -133,13 +143,13 @@ const editionTwo: Edition = {
   label: "Edition II",
   title: "",
   status: "hidden",
-  journey: [],
-  gallery: [],
-  collectorEditions: [],
-  museumPrints: [],
-  merchandise: [],
-  collector: { headline: "", notes: [] },
-  certificate: { included: true, individuallyNumbered: true, description: "" },
+  journey: editionTwoActs,
+  gallery: editionTwoGallery,
+  collectorEditions: editionTwoCollectorEditions,
+  museumPrints: editionTwoMuseumPrints,
+  merchandise: editionTwoFounderCollection,
+  collector: editionTwoCollectorContent,
+  certificate: editionTwoCertificate,
 };
 
 /**
