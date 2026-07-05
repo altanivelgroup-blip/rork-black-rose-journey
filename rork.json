@@ -1,7 +1,7 @@
 {
   "apps": [
     {
-      "name": "Black Rose Journey",
+      "name": "web-black-rose-remastered",
       "path": "web-black-rose-remastered",
       "framework": "web"
     }
